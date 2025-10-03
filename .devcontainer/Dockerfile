@@ -11,13 +11,12 @@ RUN apt install -y python3 python3-pip pipx git less vim \
 RUN ln -fs /usr/bin/g++-15 /usr/bin/g++
 RUN ln -fs /usr/bin/gcc-15 /usr/bin/gcc
 
-# Create a non-root user 'dev'
-RUN useradd -ms /bin/bash dev \
-    && echo "dev ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers.d/dev \
-    && chmod 0440 /etc/sudoers.d/dev
+# Add an 'ubuntu' user to sudoers
+RUN echo "ubuntu ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers.d/ubuntu \
+    && chmod 0440 /etc/sudoers.d/ubuntu
 
-# Switch to the 'dev' user
-USER dev
+# Switch to the 'ubuntu' user
+USER ubuntu
 
 RUN git config --global core.editor code
 
